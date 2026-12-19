@@ -28,3 +28,15 @@ python loan_approval_prediction.py path/to/loan_approval_dataset.csv
 
 ## Outputs
 `model_comparison.csv`, `eda_plots.png`, `correlation_heatmap.png`, `roc_curves.png`, `confusion_matrices.png`, `feature_importance.png`
+## Results (hold-out test set)
+
+| Model | Accuracy | F1 | ROC-AUC |
+|---|---|---|---|
+| Logistic Regression | 0.939 | 0.950 | 0.984 |
+| Random Forest | 0.999 | 0.999 | 1.000 |
+| XGBoost | 0.999 | 0.999 | 1.000 |
+
+Tree-based models clearly outperform Logistic Regression, because the approval decision depends on non-linear thresholds (mainly CIBIL score and loan-to-income ratio). The near-perfect scores likely reflect the dataset's synthetic, rule-based structure; real-world loan data is noisier and would score lower.
+
+![ROC curves](roc_curves.png)
+![Feature importance](feature_importance.png)
